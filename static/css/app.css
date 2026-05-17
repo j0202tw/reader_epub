@@ -1,0 +1,152 @@
+/* ─── Layout ──────────────────────────────────────────── */
+html, body { height: 100%; margin: 0; }
+#app { display: flex; flex-direction: column; height: 100vh; }
+.navbar { flex-shrink: 0; }
+
+/* Three-panel editor layout */
+.editor-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+.editor-left {
+    width: 280px;
+    min-width: 200px;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    background: #f8f9fa;
+}
+.editor-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.editor-right {
+    width: 260px;
+    min-width: 200px;
+    border-left: 1px solid #dee2e6;
+    background: #f8f9fa;
+    overflow-y: auto;
+}
+
+/* ─── Chapter List ────────────────────────────────────── */
+.chapter-list {
+    flex: 1;
+    overflow-y: auto;
+}
+.chapter-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background .15s;
+    gap: 6px;
+}
+.chapter-item:hover { background: #e9ecef; }
+.chapter-item.active { background: #d0e8ff; }
+.chapter-item .drag-handle {
+    cursor: grab;
+    color: #adb5bd;
+    font-size: 1.1em;
+    flex-shrink: 0;
+}
+.chapter-item .ch-num {
+    color: #6c757d;
+    font-size: 0.8em;
+    min-width: 24px;
+    flex-shrink: 0;
+}
+.chapter-item .ch-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9em;
+}
+.chapter-item .ch-status {
+    flex-shrink: 0;
+    font-size: 0.65em;
+}
+.chapter-item.sortable-ghost {
+    opacity: 0.4;
+    background: #cfe2ff;
+}
+.chapter-item .ch-edit-input {
+    flex: 1;
+    font-size: 0.9em;
+    padding: 2px 4px;
+    border: 1px solid #0d6efd;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* ─── Quill Overrides ─────────────────────────────────── */
+#editor-container {
+    display: flex;
+    flex-direction: column;
+}
+.ql-container {
+    flex: 1;
+    font-size: 16px;
+}
+.ql-editor {
+    min-height: 300px;
+    padding: 20px 30px;
+    line-height: 1.8;
+}
+.ql-editor p { margin-bottom: 0.5em; }
+.ql-toolbar { flex-shrink: 0; }
+
+/* ─── Project Cards ───────────────────────────────────── */
+.project-card {
+    transition: box-shadow .2s, transform .15s;
+    cursor: pointer;
+}
+.project-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    transform: translateY(-2px);
+}
+
+/* ─── Utilities ───────────────────────────────────────── */
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ─── Wizard ──────────────────────────────────────────── */
+.wizard-option {
+    transition: box-shadow .2s, transform .15s;
+}
+.wizard-option:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    transform: translateY(-2px);
+}
+.wizard-option.selected {
+    border-color: #0d6efd;
+    background: #f0f7ff;
+}
+
+.catalog-ch-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+.catalog-ch-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9em;
+}
+.catalog-ch-item:last-child { border-bottom: none; }
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+    .editor-left { width: 200px; min-width: 150px; }
+    .editor-right { display: none !important; }
+}
